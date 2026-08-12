@@ -3,172 +3,308 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Local Artisan Gift Baskets | Hand-Delivered</title>
+  <title>Artisan B2B & Luxury Gift Baskets | Hand-Delivered</title>
   <style>
-    /* Global Styles */
+    /* Global Styling */
     :root {
-      --primary: #2C3E50;
-      --accent: #D4AF37; /* Gold accent */
-      --light-bg: #F9F9F9;
-      --text: #333333;
+      --primary: #1F2937; /* Executive Slate */
+      --accent: #C5A059;  /* Luxury Champagne Gold */
+      --accent-hover: #b08d48;
+      --light-bg: #FAFAFA;
+      --card-bg: #FFFFFF;
+      --text: #374151;
+      --text-muted: #6B7280;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background-color: var(--light-bg); color: var(--text); line-height: 1.6; }
 
-    /* Header & Nav */
-    header { background: #fff; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 100; }
-    .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 15px 20px; }
-    .logo { font-size: 24px; font-weight: bold; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
-    .cart-btn { background: var(--primary); color: #fff; border: none; padding: 10px 18px; border-radius: 20px; cursor: pointer; font-weight: bold; }
+    /* Header & Navigation */
+    header { background: #ffffff; border-bottom: 1px solid #E5E7EB; position: sticky; top: 0; z-index: 100; }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 18px 20px; }
+    .logo { font-size: 22px; font-weight: 700; color: var(--primary); letter-spacing: 0.5px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 25px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 14px; }
+    .cart-btn { background: var(--primary); color: #fff; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; font-weight: 600; font-size: 14px; transition: background 0.2s; }
+    .cart-btn:hover { background: var(--accent); }
 
     /* Hero Banner */
-    .hero { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1200&q=80') center/cover; color: #fff; text-align: center; padding: 80px 20px; }
-    .hero h1 { font-size: 42px; margin-bottom: 15px; }
-    .hero p { font-size: 18px; max-width: 600px; margin: 0 auto 20px; }
+    .hero { background: linear-gradient(rgba(31, 41, 55, 0.75), rgba(31, 41, 55, 0.75)), url('https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1400&q=80') center/cover; color: #fff; text-align: center; padding: 90px 20px 80px; }
+    .hero h1 { font-size: 40px; font-weight: 700; margin-bottom: 15px; letter-spacing: -0.5px; }
+    .hero p { font-size: 18px; max-width: 680px; margin: 0 auto 25px; color: #E5E7EB; }
+    .hero-btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 12px 30px; border-radius: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .hero-btn:hover { background: var(--accent-hover); }
 
-    /* Local Delivery Checker */
-    .delivery-checker { background: #fff; max-width: 500px; margin: -30px auto 30px; padding: 20px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; }
-    .delivery-checker input { padding: 10px; border: 1px solid #ccc; border-radius: 4px; width: 60%; }
-    .delivery-checker button { padding: 10px 15px; background: var(--accent); border: none; color: #fff; font-weight: bold; border-radius: 4px; cursor: pointer; }
+    /* Value Proposition Bar */
+    .delivery-bar { background: #FFFFFF; border-bottom: 1px solid #E5E7EB; padding: 15px 20px; text-align: center; }
+    .delivery-grid { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; font-size: 14px; font-weight: 600; color: var(--primary); }
+    .delivery-item span { color: var(--accent); font-size: 16px; margin-right: 5px; }
 
-    /* Value Bar */
-    .value-bar { display: flex; justify-content: space-around; max-width: 1000px; margin: 30px auto; text-align: center; font-size: 14px; font-weight: 600; color: var(--primary); }
+    /* Main Container */
+    .container { max-width: 1200px; margin: 50px auto; padding: 0 20px; }
+    .section-header { text-align: center; margin-bottom: 40px; }
+    .section-header h2 { font-size: 30px; color: var(--primary); margin-bottom: 10px; }
+    .section-header p { color: var(--text-muted); font-size: 16px; }
 
-    /* Product Grid */
-    .products-container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
-    .section-title { text-align: center; margin-bottom: 30px; color: var(--primary); }
-    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
-    .product-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: transform 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
-    .product-card:hover { transform: translateY(-5px); }
-    .product-card img { width: 100%; height: 220px; object-fit: cover; }
-    .product-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .product-title { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
-    .product-desc { font-size: 13px; color: #666; margin-bottom: 15px; }
-    .product-price { font-size: 20px; font-weight: bold; color: var(--primary); margin-bottom: 15px; }
-    .add-to-cart { width: 100%; padding: 10px; background: var(--primary); color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
-    .add-to-cart:hover { background: var(--accent); }
+    /* Product Grid - 3 Luxury Baskets */
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+    .product-card { background: var(--card-bg); border-radius: 8px; border: 1px solid #E5E7EB; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+    .product-card img { width: 100%; height: 260px; object-fit: cover; }
+    .product-badge { position: absolute; top: 15px; left: 15px; background: var(--primary); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 600; text-transform: uppercase; }
+    .product-info { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .product-title { font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    .product-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+    .product-meta { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 15px; border-top: 1px solid #F3F4F6; }
+    .product-price { font-size: 22px; font-weight: 700; color: var(--primary); }
+    .add-btn { background: var(--primary); color: #fff; border: none; padding: 10px 18px; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 14px; }
+    .add-btn:hover { background: var(--accent); }
+
+    /* Flat-Rate Nationwide Section */
+    .flat-rate-section { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; margin: 60px 0; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    @media (max-width: 768px) { .flat-rate-section { grid-template-columns: 1fr; } }
+    .flat-rate-img { width: 100%; height: 300px; object-fit: cover; border-radius: 6px; }
+    .flat-rate-content h3 { font-size: 26px; color: var(--primary); margin-bottom: 10px; }
+    .flat-rate-price { font-size: 24px; font-weight: 700; color: var(--accent); margin: 15px 0; }
+
+    /* B2B / Corporate Benefits */
+    .b2b-features { background: var(--primary); color: #fff; padding: 60px 20px; margin-top: 60px; }
+    .b2b-container { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .b2b-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px; }
+    .b2b-card { background: rgba(255,255,255,0.05); padding: 30px 20px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); }
+    .b2b-card h4 { font-size: 18px; color: var(--accent); margin-bottom: 10px; }
+    .b2b-card p { font-size: 14px; color: #D1D5DB; }
+
+    /* About Us & Contact Form Section */
+    .about-contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin: 60px 0; }
+    @media (max-width: 768px) { .about-contact-grid { grid-template-columns: 1fr; } }
+    .contact-form input, .contact-form textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #E5E7EB; border-radius: 4px; }
+    .contact-form button { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; font-weight: 700; cursor: pointer; border-radius: 4px; }
+    .contact-form button:hover { background: var(--accent); }
 
     /* Cart Modal */
     .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 200; }
     .modal-content { background: #fff; padding: 30px; border-radius: 8px; max-width: 500px; width: 90%; }
-    .close-btn { float: right; font-size: 20px; cursor: pointer; }
+    .close-btn { float: right; font-size: 22px; cursor: pointer; }
+
+    /* Footer */
+    footer { background: #111827; color: #9CA3AF; text-align: center; padding: 30px 20px; font-size: 14px; border-top: 1px solid #1F2937; }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Navigation -->
   <header>
     <div class="nav-container">
-      <div class="logo">Artisan Gift Baskets</div>
-      <button class="cart-btn" onclick="openCart()">Cart (<span id="cart-count">0</span>)</button>
+      <div class="logo">Artisan<span>Gifts</span></div>
+      <div class="nav-links">
+        <a href="#flagship">Local Baskets</a>
+        <a href="#nationwide">Shipped Boxes</a>
+        <a href="#corporate">Corporate & Realtors</a>
+        <a href="#about">About Us</a>
+      </div>
+      <button class="cart-btn" onclick="openCart()">Basket (<span id="cart-count">0</span>)</button>
     </div>
   </header>
 
   <!-- Hero Section -->
   <section class="hero">
-    <h1>Handcrafted Local Gift Baskets</h1>
-    <p>Curated with premium artisan treats, luxury gifts, and hand-delivered directly to their doorstep.</p>
+    <h1>Elevate Your Client & Employee Gifting</h1>
+    <p>Luxury hand-woven gift baskets designed for Real Estate Closings, Corporate Appreciation, and Special Occasions. Hand-delivered straight to their door.</p>
+    <a href="#flagship" class="hero-btn">Explore Flagship Collection</a>
   </section>
 
-  <!-- Zip Code Checker -->
-  <div class="delivery-checker">
-    <h3>Check Local Delivery Availability</h3>
-    <p style="font-size: 12px; color: #666; margin-bottom: 10px;">Enter zip code for same-day/next-day local delivery:</p>
-    <input type="text" id="zip-input" placeholder="e.g. 75001">
-    <button onclick="checkZip()">Check Zip</button>
-    <p id="zip-result" style="font-size: 13px; margin-top: 8px; font-weight: bold;"></p>
-  </div>
-
-  <!-- Value Bar -->
-  <div class="value-bar">
-    <div>🚚 Hand-Delivered Locally</div>
-    <div>🎀 Custom Handwritten Note</div>
-    <div>✨ Premium Artisan Goods</div>
-  </div>
-
-  <!-- Product Catalog -->
-  <div class="products-container">
-    <h2 class="section-title">Our Flagship Collection</h2>
-    <div class="product-grid" id="product-grid"></div>
-  </div>
-
-  <!-- Cart Modal -->
-  <div class="modal" id="cart-modal">
-    <div class="modal-content">
-      <span class="close-btn" onclick="closeCart()">&times;</span>
-      <h2>Your Shopping Basket</h2>
-      <div id="cart-items" style="margin: 20px 0;"></div>
-      <h3>Total: $<span id="cart-total">0</span></h3>
-      <button style="width: 100%; padding: 12px; background: var(--accent); border: none; color: white; font-weight: bold; margin-top: 15px; cursor: pointer;" onclick="alert('Checkout integration ready!')">Proceed to Checkout</button>
+  <!-- Delivery & Service Bar -->
+  <div class="delivery-bar">
+    <div class="delivery-grid">
+      <div class="delivery-item"><span>✓</span> FREE Local Delivery (Up to 20 Miles)</div>
+      <div class="delivery-item"><span>✓</span> 24–48 Hr Turnaround to Office or Client</div>
+      <div class="delivery-item"><span>✓</span> Flat $20 Courier Beyond 20 Miles</div>
     </div>
   </div>
 
-  <script>
-    // 8 Flagship Dummy Baskets
-    const products = [
-      { id: 1, name: "The New Haven Luxury Welcome", price: 120, desc: "Artisan coffee, acacia wood cutting board, soy candle, and gourmet preserves. Perfect for realtors & housewarmings.", img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=500&q=80" },
-      { id: 2, name: "Morning Roast & Treat Crate", price: 85, desc: "Whole-bean local roast, double-wall stoneware mug, handcrafted shortbreads, and raw local honey.", img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80" },
-      { id: 3, name: "Ultimate Movie & Family Snack Night", price: 95, desc: "Gourmet truffle chips, artisan sour sweets, dark chocolate barks, and specialty popcorn.", img: "https://images.unsplash.com/photo-1582293041079-7814c2f12063?auto=format&fit=crop&w=500&q=80" },
-      { id: 4, name: "Self-Care & Lavender Unwind", price: 75, desc: "Hand-poured bath salts, silk sleep mask, herbal tea blend, and plush luxury washcloth set.", img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=500&q=80" },
-      { id: 5, name: "Sweet Celebration & Bear Mug", price: 50, desc: "Signature glass wine tumbler filled with foil chocolates, boutique plush bear, and sour candies.", img: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=500&q=80" },
-      { id: 6, name: "Executive Dark Chocolate & Bites", price: 100, desc: "Gourmet Swiss truffles, Toblerone artisan bars, espresso beans, and salted caramel treats.", img: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=500&q=80" },
-      { id: 7, name: "The Local Pantry & Honey Jar", price: 65, desc: "Local wildflower honey, wooden dipper, artisanal crackers, and gourmet cheese spread.", img: "https://images.unsplash.com/photo-1587049352847-81a56d773cae?auto=format&fit=crop&w=500&q=80" },
-      { id: 8, name: "Custom BYOB & Assembly Service", price: 80, desc: "We provide the basket, luxury styling, chocolates & snacks—you drop off the wine/spirits to include!", img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=500&q=80" }
-    ];
+  <!-- Flagship Woven Baskets Section -->
+  <div class="container" id="flagship">
+    <div class="section-header">
+      <h2>Luxury Local Gift Baskets</h2>
+      <p>Hand-crafted in heavy woven baskets, wrapped in cellophane, and styled with premium bows.</p>
+    </div>
 
-    let cart = [];
+    <div class="product-grid">
 
-    // Render Products
-    const grid = document.getElementById('product-grid');
-    products.forEach(p => {
-      grid.innerHTML += `
-        <div class="product-card">
-          <img src="${p.img}" alt="${p.name}">
-          <div class="product-info">
-            <div>
-              <div class="product-title">${p.name}</div>
-              <div class="product-desc">${p.desc}</div>
-            </div>
-            <div>
-              <div class="product-price">$${p.price}</div>
-              <button class="add-to-cart" onclick="addToCart(${p.id})">Add to Basket</button>
-            </div>
+      <!-- Product 1: Realtor / Housewarming -->
+      <div class="product-card">
+        <div style="position: relative;">
+          <span class="product-badge">Top Realtor Choice</span>
+          <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80" alt="Welcome Home Basket">
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-title">The "Welcome Home" Closing Crate</div>
+            <div class="product-desc">Celebratory sparkling cider, 2 glass champagne flutes stuffed with artisan chocolates, gourmet cookies, savory crackers, and premium sweets in a woven basket.</div>
+          </div>
+          <div class="product-meta">
+            <div class="product-price">$89.99</div>
+            <button class="add-btn" onclick="addToCart('Welcome Home Closing Crate', 89.99)">Order Basket</button>
           </div>
         </div>
-      `;
-    });
+      </div>
 
-    function addToCart(id) {
-      const item = products.find(p => p.id === id);
-      cart.push(item);
+      <!-- Product 2: Corporate Gratitude / Coffee Theme -->
+      <div class="product-card">
+        <div style="position: relative;">
+          <span class="product-badge">Corporate Favorite</span>
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" alt="Coffee Lovers Basket">
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-title">The "Corporate Gratitude" Coffee Crate</div>
+            <div class="product-desc">Whole-bean local espresso roast, ceramic stoneware mug, raw wildflower honey jar with dipper, handcrafted shortbreads, and dark chocolate bars.</div>
+          </div>
+          <div class="product-meta">
+            <div class="product-price">$84.99</div>
+            <button class="add-btn" onclick="addToCart('Corporate Gratitude Coffee Crate', 84.99)">Order Basket</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3: Executive Wellness & Spa -->
+      <div class="product-card">
+        <div style="position: relative;">
+          <span class="product-badge">Self-Care Series</span>
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" alt="Executive Spa Basket">
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-title">Executive Unwind & Wellness Basket</div>
+            <div class="product-desc">Two hand-poured soy candles, organic lavender bath bombs, handmade shea butter soap, herbal tea infusion, and a plush waffle washcloth set.</div>
+          </div>
+          <div class="product-meta">
+            <div class="product-price">$79.99</div>
+            <button class="add-btn" onclick="addToCart('Executive Unwind Wellness Basket', 79.99)">Order Basket</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Nationwide Shipped Box Section -->
+  <div class="container" id="nationwide">
+    <div class="flat-rate-section">
+      <img src="https://images.unsplash.com/photo-1582293041079-7814c2f12063?auto=format&fit=crop&w=600&q=80" alt="Snack Gift Box" class="flat-rate-img">
+      <div class="flat-rate-content">
+        <h3>The "Any-Occasion" Mega Snack Gift Box</h3>
+        <p style="color: var(--text-muted); margin-bottom: 15px;">Looking to send a quick thank-you across the state or country? Our lightweight flat-packed gift box is packed with over 45 items including chocolates, cookies, savory bites, and candies.</p>
+        <div class="flat-rate-price">$39.99 <span style="font-size: 14px; color: var(--text-muted); font-weight: 400;">+ $15 Flat Shipping Nationwide</span></div>
+        <button class="add-btn" style="padding: 12px 25px;" onclick="addToCart('Mega Snack Gift Box (Shipped)', 39.99)">Order Shipped Box</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corporate / B2B Section -->
+  <section class="b2b-features" id="corporate">
+    <div class="b2b-container">
+      <h2>Partner With Us For Your Business Gifting</h2>
+      <p style="color: #D1D5DB; max-width: 700px; margin: 10px auto 0;">We take care of the entire hand-delivery process so you can focus on building relationships with your clients and employees.</p>
+      
+      <div class="b2b-grid">
+        <div class="b2b-card">
+          <h4>For Real Estate & Brokers</h4>
+          <p>Hand-delivered closing gifts right to your office or straight to your client's new home on closing day.</p>
+        </div>
+        <div class="b2b-card">
+          <h4>For Corporate HR & Teams</h4>
+          <p>Celebrate employee milestones, work anniversaries, and client retention with high-end presentation.</p>
+        </div>
+        <div class="b2b-card">
+          <h4>Custom Add-Ons Available</h4>
+          <p>Provide us with your business cards, branded note cards, or promotional items to include inside any basket!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us & Contact Section -->
+  <div class="container" id="about">
+    <div class="about-contact-grid">
+      
+      <!-- About Us -->
+      <div>
+        <h3 style="font-size: 24px; color: var(--primary); margin-bottom: 15px;">Who We Are</h3>
+        <p style="color: var(--text-muted); margin-bottom: 15px;">We specialize in crafting boutique, heavy-woven luxury gift baskets tailored for local businesses, real estate professionals, and individuals looking to make a lasting impression.</p>
+        <p style="color: var(--text-muted); margin-bottom: 15px;">Every basket is assembled with premium treats, hand-wrapped with ribbon and cellophane, and delivered locally with care and precision.</p>
+        <div style="background: #F3F4F6; padding: 15px; border-left: 4px solid var(--accent); margin-top: 20px;">
+          <strong>Local Delivery Policy:</strong>
+          <br><small>• Free delivery within 20 miles (with 24–48 hours advance notice).</small>
+          <br><small>• $20 flat courier fee for deliveries beyond 20 miles.</small>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div>
+        <h3 style="font-size: 24px; color: var(--primary); margin-bottom: 15px;">Corporate Inquiries & Bulk Orders</h3>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for your message! We will reach out within 24 hours.');">
+          <input type="text" placeholder="Your Name or Company Name" required>
+          <input type="email" placeholder="Email Address" required>
+          <input type="tel" placeholder="Phone Number">
+          <textarea rows="4" placeholder="Tell us about your gifting needs (e.g., number of baskets, preferred delivery dates)" required></textarea>
+          <button type="submit">Submit Corporate Inquiry</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Shopping Cart Modal -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeCart()">&times;</span>
+      <h2 style="margin-bottom: 20px; color: var(--primary);">Your Shopping Cart</h2>
+      <div id="cart-items" style="margin-bottom: 20px;"></div>
+      <div style="border-top: 1px solid #E5E7EB; padding-top: 15px;">
+        <h3>Total: $<span id="cart-total">0.00</span></h3>
+        <button style="width: 100%; padding: 12px; background: var(--accent); border: none; color: white; font-weight: 700; margin-top: 15px; cursor: pointer; border-radius: 4px;" onclick="alert('Checkout integration ready!')">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Artisan Gift Baskets. All Rights Reserved. | Hand-Delivered with Care</p>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
       document.getElementById('cart-count').innerText = cart.length;
-      alert(`${item.name} added to your basket!`);
+      alert(`"${name}" has been added to your basket!`);
     }
 
     function openCart() {
       const cartItems = document.getElementById('cart-items');
-      cartItems.innerHTML = cart.length === 0 ? '<p>Your basket is empty.</p>' : '';
-      let total = 0;
-      cart.forEach(item => {
-        cartItems.innerHTML += `<div style="display:flex; justify-between; margin-bottom:10px;"><span>${item.name}</span> <strong>$${item.price}</strong></div>`;
-        total += item.price;
-      });
-      document.getElementById('cart-total').innerText = total;
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p style="color: var(--text-muted);">Your cart is currently empty.</p>';
+      } else {
+        cartItems.innerHTML = '';
+        cart.forEach((item, index) => {
+          cartItems.innerHTML += `
+            <div style="display:flex; justify-content:space-between; margin-bottom: 10px; font-size: 14px;">
+              <span>${item.name}</span>
+              <strong>$${item.price.toFixed(2)}</strong>
+            </div>`;
+        });
+      }
+      
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById('cart-total').innerText = total.toFixed(2);
       document.getElementById('cart-modal').style.display = 'flex';
     }
 
-    function closeCart() { document.getElementById('cart-modal').style.display = 'none'; }
-
-    function checkZip() {
-      const zip = document.getElementById('zip-input').value;
-      const res = document.getElementById('zip-result');
-      if(zip.length === 5) {
-        res.style.color = "green";
-        res.innerText = "✓ Local delivery is AVAILABLE for " + zip + "! Same-day delivery available.";
-      } else {
-        res.style.color = "red";
-        res.innerText = "Please enter a valid 5-digit zip code.";
-      }
+    function closeCart() {
+      document.getElementById('cart-modal').style.display = 'none';
     }
   </script>
 </body>
